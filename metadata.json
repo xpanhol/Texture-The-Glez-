@@ -1,0 +1,5 @@
+{
+  "name": "PBR Texture Map Generator",
+  "description": "A modern web tool for generating PBR texture maps from a base image, featuring real-time generation via Web Workers. Migrated from a legacy codebase to React, with a completely redesigned UI/UX.",
+  "requestFramePermissions": []
+}
