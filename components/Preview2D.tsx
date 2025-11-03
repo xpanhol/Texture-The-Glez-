@@ -59,23 +59,24 @@ const MapPreviewCard: React.FC<MapPreviewCardProps> = ({ map, mapName, isLoading
                 const canvasAspect = width / height;
                 const imageAspect = imageBitmap.width / imageBitmap.height;
 
-                let drawWidth = width;
-                let drawHeight = height;
-                let drawX = 0;
-                let drawY = 0;
+                let baseWidth, baseHeight, baseX, baseY;
 
                 if (imageAspect > canvasAspect) {
-                    drawHeight = width / imageAspect;
-                    drawY = (height - drawHeight) / 2;
+                    baseWidth = width;
+                    baseHeight = width / imageAspect;
+                    baseX = 0;
+                    baseY = (height - baseHeight) / 2;
                 } else {
-                    drawWidth = height * imageAspect;
-                    drawX = (width - drawWidth) / 2;
+                    baseWidth = height * imageAspect;
+                    baseHeight = height;
+                    baseX = (width - baseWidth) / 2;
+                    baseY = 0;
                 }
 
                 ctx.save();
                 ctx.translate(viewTransform.offsetX, viewTransform.offsetY);
                 ctx.scale(viewTransform.scale, viewTransform.scale);
-                ctx.drawImage(imageBitmap, drawX, drawY, drawWidth, drawHeight);
+                ctx.drawImage(imageBitmap, baseX, baseY, baseWidth, baseHeight);
                 ctx.restore();
             }
         };
